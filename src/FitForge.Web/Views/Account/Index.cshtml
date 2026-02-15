@@ -1,0 +1,40 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Account";
+    var profile = ViewBag.Profile as FitForge.Core.Entities.UserProfile;
+    var tier = profile?.SubscriptionTier ?? FitForge.Core.Enums.SubscriptionTier.Free;
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Account</h1>
+      <p class="ff-muted">Manage your profile and subscription. Upgrade on the <a asp-controller="Home" asp-action="Index" style="color:var(--accent);">home page</a>.</p>
+    </div>
+  </header>
+  <div class="ff-stat-card ff-mt-2" style="max-width:340px;">
+    <div class="value">@tier</div>
+    <div class="label">Current plan</div>
+  </div>
+  <div class="ff-card ff-mt-3" style="max-width:560px;">
+    <div class="ff-card-title" style="font-size:1.15rem;">Health &amp; diet preferences</div>
+    <p class="ff-muted" style="font-size:0.9rem;">Used to tailor your diet plan (allergies, diabetes, etc.).</p>
+    <form method="post" asp-action="UpdateHealth" class="ff-mt-2">
+      <div class="ff-form-group">
+        <label class="ff-label">Allergies</label>
+        <input type="text" name="allergies" class="ff-input" placeholder="e.g. Nuts, Shellfish" value="@profile?.Allergies" />
+      </div>
+      <div class="ff-form-group">
+        <label class="ff-label">Health conditions</label>
+        <input type="text" name="healthConditions" class="ff-input" placeholder="e.g. Diabetes, Hypertension" value="@profile?.HealthConditions" />
+      </div>
+      <div class="ff-form-group">
+        <label class="ff-label">Dietary restrictions</label>
+        <input type="text" name="dietaryRestrictions" class="ff-input" placeholder="e.g. Vegetarian, Low sodium" value="@profile?.DietaryRestrictions" />
+      </div>
+      <button type="submit" class="ff-btn ff-btn-primary">Save</button>
+    </form>
+  </div>
+</div>

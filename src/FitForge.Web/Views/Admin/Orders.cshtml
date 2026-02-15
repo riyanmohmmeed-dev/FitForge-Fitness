@@ -1,0 +1,52 @@
+@using FitForge.Core.Enums
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Orders & purchases";
+    var orders = ViewBag.Orders as IReadOnlyList<FitForge.Core.Entities.Order> ?? new List<FitForge.Core.Entities.Order>();
+    var users = ViewBag.Users as IReadOnlyDictionary<string, FitForge.Infrastructure.Data.ApplicationUser> ?? new Dictionary<string, FitForge.Infrastructure.Data.ApplicationUser>();
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Orders &amp; purchases</h1>
+      <p class="ff-muted">Shop orders and revenue.</p>
+    </div>
+  </header>
+
+  <div class="ff-card ff-mt-3" style="overflow-x:auto;">
+    <table class="ff-admin-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var o in orders)
+        {
+          var user = users.GetValueOrDefault(o.UserId);
+          <tr>
+            <td>@o.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+            <td>@(user?.Email ?? o.UserId)</td>
+            <td>
+              @string.Join(", ", o.Items.Select(i => i.Product?.Name + " × " + i.Quantity))
+            </td>
+            <td>₹@o.TotalAmount.ToString("N0")</td>
+            <td>@o.Status</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (orders.Count == 0)
+    {
+      <p class="ff-muted" style="padding:1.5rem;">No orders yet.</p>
+    }
+  </div>
+  <a asp-action="Index" class="ff-btn ff-btn-ghost ff-mt-2">← Back to Admin</a>
+</div>

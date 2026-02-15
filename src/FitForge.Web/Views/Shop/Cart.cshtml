@@ -1,0 +1,48 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Cart";
+    var items = ViewBag.Items as IReadOnlyList<FitForge.Core.Entities.CartItem> ?? new List<FitForge.Core.Entities.CartItem>();
+    var total = (decimal)(ViewBag.Total ?? 0m);
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Your cart</h1>
+      <p class="ff-muted">@(items.Count == 0 ? "Cart is empty." : items.Count + " item(s)")</p>
+    </div>
+  </header>
+  @if (items.Count == 0)
+  {
+    <div class="ff-card" style="max-width:400px;text-align:center;padding:2.5rem;">
+      <p class="ff-muted" style="margin-bottom:1.5rem;">Add items from the shop to get started.</p>
+      <a asp-action="Index" class="ff-btn ff-btn-primary">Continue shopping</a>
+    </div>
+  }
+  else
+  {
+    <div class="ff-card ff-mt-3">
+    @foreach (var i in items)
+    {
+      <div class="ff-exercise-item ff-mt-2" style="margin-bottom:0.75rem;">
+        <span class="num">@i.Quantity</span>
+        <div style="flex:1;">
+          <div class="name">@i.Product.Name</div>
+          <div class="meta">₹@i.Product.Price.ToString("N0") × @i.Quantity = ₹@((i.Product.Price * i.Quantity).ToString("N0"))</div>
+        </div>
+        <form method="post" asp-action="RemoveFromCart" asp-route-id="@i.Id" style="display:inline;">
+          <button type="submit" class="ff-btn ff-btn-ghost" style="padding:0.4rem 0.8rem;">Remove</button>
+        </form>
+      </div>
+    }
+    </div>
+    <div class="ff-stat-card ff-mt-3" style="max-width:340px;">
+      <div class="value">₹@total.ToString("N0")</div>
+      <div class="label">Total</div>
+    </div>
+    <p class="ff-muted ff-mt-2">Checkout can be integrated with Stripe. For now this is a demo cart.</p>
+    <a asp-action="Index" class="ff-btn ff-btn-outline ff-mt-2">Continue shopping</a>
+  }
+</div>

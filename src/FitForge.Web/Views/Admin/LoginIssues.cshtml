@@ -1,0 +1,43 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Login issues";
+    var attempts = ViewBag.FailedAttempts as IReadOnlyList<FitForge.Core.Entities.LoginAttempt> ?? new List<FitForge.Core.Entities.LoginAttempt>();
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Login issues</h1>
+      <p class="ff-muted">Recent failed login attempts. Use this to see if users are facing login problems.</p>
+    </div>
+  </header>
+
+  <div class="ff-card ff-mt-3" style="overflow-x:auto;">
+    <table class="ff-admin-table">
+      <thead>
+        <tr>
+          <th>Time (UTC)</th>
+          <th>Email attempted</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var a in attempts)
+        {
+          <tr>
+            <td>@a.AttemptedAt.ToString("yyyy-MM-dd HH:mm")</td>
+            <td>@a.EmailAttempted</td>
+            <td>@(a.FailureReason ?? "—")</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (attempts.Count == 0)
+    {
+      <p class="ff-muted" style="padding:1.5rem;">No failed login attempts recorded.</p>
+    }
+  </div>
+  <a asp-action="Index" class="ff-btn ff-btn-ghost ff-mt-2">← Back to Admin</a>
+</div>

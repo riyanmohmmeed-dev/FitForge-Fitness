@@ -1,0 +1,58 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Inventory";
+    var products = ViewBag.Products as IReadOnlyList<FitForge.Core.Entities.Product> ?? new List<FitForge.Core.Entities.Product>();
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Refill stock</h1>
+      <p class="ff-muted">Update stock quantity for each product.</p>
+    </div>
+  </header>
+
+  @if (TempData["Message"] != null)
+  {
+    <div class="ff-ai-block ff-mt-2" style="border-color:var(--accent);">@TempData["Message"]</div>
+  }
+
+  <div class="ff-card ff-mt-3" style="overflow-x:auto;">
+    <table class="ff-admin-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Current stock</th>
+          <th>New stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var p in products)
+        {
+          <tr>
+            <td>@p.Name</td>
+            <td>@p.Category</td>
+            <td>@p.StockQuantity</td>
+            <td>
+              <form method="post" asp-action="UpdateStock" style="display:flex;gap:0.5rem;align-items:center;">
+                <input type="hidden" name="productId" value="@p.Id" />
+                <input type="number" name="stockQuantity" value="@p.StockQuantity" min="0" class="ff-input" style="width:100px;" />
+                <button type="submit" class="ff-btn ff-btn-primary" style="padding:0.4rem 0.8rem;">Update</button>
+              </form>
+            </td>
+            <td></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (products.Count == 0)
+    {
+      <p class="ff-muted" style="padding:1.5rem;">No products in catalog.</p>
+    }
+  </div>
+  <a asp-action="Index" class="ff-btn ff-btn-ghost ff-mt-2">← Back to Admin</a>
+</div>

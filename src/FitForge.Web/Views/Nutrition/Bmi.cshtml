@@ -1,0 +1,55 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "BMI Calculator";
+    var profile = ViewBag.Profile as FitForge.Core.Entities.UserProfile;
+    var bmi = ViewBag.Bmi as double?;
+    var advice = ViewBag.BmiAdvice as string;
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">BMI Calculator</h1>
+      <p class="ff-muted">Update your stats and get personalized advice.</p>
+    </div>
+  </header>
+
+  <div class="ff-card ff-mt-3" style="max-width:500px;">
+    <form method="post" asp-action="UpdateProfile">
+      <div class="ff-form-group">
+        <label class="ff-label">Height (cm)</label>
+        <input type="number" name="heightCm" class="ff-input" step="0.1" value="@profile?.HeightCm" placeholder="170" />
+      </div>
+      <div class="ff-form-group">
+        <label class="ff-label">Weight (kg)</label>
+        <input type="number" name="weightKg" class="ff-input" step="0.1" value="@profile?.WeightKg" placeholder="70" />
+      </div>
+      <div class="ff-form-group">
+        <label class="ff-label">Goal weight (kg)</label>
+        <input type="number" name="goalWeightKg" class="ff-input" step="0.1" value="@profile?.GoalWeightKg" placeholder="65" />
+      </div>
+      <div class="ff-form-group">
+        <label class="ff-label">Daily calorie goal</label>
+        <input type="number" name="dailyCalorieGoal" class="ff-input" value="@profile?.DailyCalorieGoal" placeholder="2000" />
+      </div>
+      <button type="submit" class="ff-btn ff-btn-primary">Save & calculate</button>
+    </form>
+  </div>
+
+  @if (bmi.HasValue)
+  {
+    <div class="ff-stat-card ff-mt-3" style="max-width:320px;">
+      <div class="value">@bmi.Value.ToString("N1")</div>
+      <div class="label">Your BMI</div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(advice))
+    {
+      <div class="ff-ai-block ff-mt-2">
+        <div class="badge">🤖 AI advice</div>
+        <p>@advice</p>
+      </div>
+    }
+  }
+</div>

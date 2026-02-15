@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Sign in";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<div class="ff-container ff-auth-wrap">
+  <div class="ff-auth-hero">
+    <h1 class="ff-display">Sign in</h1>
+    <p class="ff-muted">Welcome back to FitForge.</p>
+  </div>
+  <div class="ff-auth-card">
+  <form method="post" asp-action="Login" asp-route-returnUrl="@returnUrl">
+    <div class="ff-form-group">
+      <label class="ff-label">Email</label>
+      <input type="email" name="email" class="ff-input" placeholder="you@example.com" required />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Password</label>
+      <input type="password" name="password" class="ff-input" required />
+    </div>
+    <div class="ff-form-group" style="display:flex;align-items:center;gap:0.5rem;">
+      <input type="checkbox" name="rememberMe" value="true" id="rm" />
+      <label for="rm">Remember me</label>
+    </div>
+    <div asp-validation-summary="All" class="text-danger ff-mb-2"></div>
+    <button type="submit" class="ff-btn ff-btn-primary" style="width:100%;">Sign in</button>
+  </form>
+  </div>
+  <p class="ff-muted ff-mt-2" style="text-align:center;">
+    New? <a asp-action="Register" asp-route-returnUrl="@returnUrl" style="color:var(--accent);">Create account</a>
+  </p>
+</div>

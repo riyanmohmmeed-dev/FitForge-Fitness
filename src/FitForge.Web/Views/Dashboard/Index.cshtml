@@ -1,0 +1,45 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Dashboard";
+    var profile = ViewBag.Profile as FitForge.Core.Entities.UserProfile;
+    var calorieTotal = (int)(ViewBag.CalorieTotal ?? 0);
+    var calorieGoal = (int)(ViewBag.CalorieGoal ?? 2000);
+    var bmi = ViewBag.Bmi as double?;
+    var tier = profile?.SubscriptionTier ?? FitForge.Core.Enums.SubscriptionTier.Free;
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Welcome back</h1>
+      <p class="ff-muted">Here's your fitness overview today.</p>
+    </div>
+  </header>
+
+  <div class="ff-stat-grid">
+    <div class="ff-stat-card">
+      <div class="value">@calorieTotal / @calorieGoal</div>
+      <div class="label">Calories today</div>
+    </div>
+    <div class="ff-stat-card">
+      <div class="value">@(bmi?.ToString("N1") ?? "—")</div>
+      <div class="label">BMI</div>
+    </div>
+    <div class="ff-stat-card">
+      <div class="value">@tier</div>
+      <div class="label">Your plan</div>
+    </div>
+  </div>
+
+  <div class="ff-card ff-mt-3">
+    <div class="ff-card-title" style="font-size:1.15rem;">Quick actions</div>
+    <div class="ff-quick-actions">
+      <a asp-controller="Workouts" asp-action="Index" class="ff-btn ff-btn-primary">Workouts</a>
+      <a asp-controller="Nutrition" asp-action="Index" class="ff-btn ff-btn-outline">Log food</a>
+      <a asp-controller="Nutrition" asp-action="Bmi" class="ff-btn ff-btn-ghost">BMI calculator</a>
+      <a asp-controller="Shop" asp-action="Index" class="ff-btn ff-btn-ghost">Shop</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+project src/FitForge.Core/FitForge.Core.csproj
+project src/FitForge.Infrastructure/FitForge.Infrastructure.csproj
+project src/FitForge.Web/FitForge.Web.csproj

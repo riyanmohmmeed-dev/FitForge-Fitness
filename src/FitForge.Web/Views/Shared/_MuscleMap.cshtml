@@ -1,0 +1,28 @@
+@using FitForge.Core.Enums
+@{
+    var bodyPart = ViewBag.BodyPart as BodyPart?;
+}
+<div class="ff-muscle-map ff-mt-3">
+  <p class="ff-muted" style="margin-bottom:0.75rem;">Click or hover over a muscle group to see exercises.</p>
+  <div class="ff-muscle-map-figures">
+    <div class="ff-muscle-figure">
+      <span class="ff-muscle-figure-label">Front</span>
+      <svg viewBox="0 0 100 200" class="ff-body-svg" xmlns="http://www.w3.org/2000/svg">
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Chest })" class="ff-muscle-region @(bodyPart == BodyPart.Chest ? "active" : "")" title="Chest"><ellipse cx="50" cy="35" rx="22" ry="14" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Shoulders })" class="ff-muscle-region @(bodyPart == BodyPart.Shoulders ? "active" : "")" title="Shoulders"><ellipse cx="22" cy="38" rx="10" ry="12" fill="currentColor" stroke="var(--border)" stroke-width="1"/><ellipse cx="78" cy="38" rx="10" ry="12" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Arms })" class="ff-muscle-region @(bodyPart == BodyPart.Arms ? "active" : "")" title="Arms"><ellipse cx="18" cy="75" rx="8" ry="45" fill="currentColor" stroke="var(--border)" stroke-width="1"/><ellipse cx="82" cy="75" rx="8" ry="45" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Core })" class="ff-muscle-region @(bodyPart == BodyPart.Core ? "active" : "")" title="Core"><rect x="32" y="52" width="36" height="55" rx="6" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Legs })" class="ff-muscle-region @(bodyPart == BodyPart.Legs ? "active" : "")" title="Legs"><rect x="30" y="108" width="14" ry="4" height="88" fill="currentColor" stroke="var(--border)" stroke-width="1"/><rect x="56" y="108" width="14" ry="4" height="88" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+      </svg>
+    </div>
+    <div class="ff-muscle-figure">
+      <span class="ff-muscle-figure-label">Back</span>
+      <svg viewBox="0 0 100 200" class="ff-body-svg" xmlns="http://www.w3.org/2000/svg">
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Back })" class="ff-muscle-region @(bodyPart == BodyPart.Back ? "active" : "")" title="Back"><ellipse cx="50" cy="42" rx="24" ry="28" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Shoulders })" class="ff-muscle-region @(bodyPart == BodyPart.Shoulders ? "active" : "")" title="Shoulders"><ellipse cx="22" cy="40" rx="9" ry="11" fill="currentColor" stroke="var(--border)" stroke-width="1"/><ellipse cx="78" cy="40" rx="9" ry="11" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Arms })" class="ff-muscle-region @(bodyPart == BodyPart.Arms ? "active" : "")" title="Arms"><ellipse cx="16" cy="78" rx="7" ry="42" fill="currentColor" stroke="var(--border)" stroke-width="1"/><ellipse cx="84" cy="78" rx="7" ry="42" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+        <a href="@Url.Action("Index", "Workouts", new { bodyPart = (int)BodyPart.Legs })" class="ff-muscle-region @(bodyPart == BodyPart.Legs ? "active" : "")" title="Legs"><rect x="32" y="112" width="12" ry="4" height="84" fill="currentColor" stroke="var(--border)" stroke-width="1"/><rect x="56" y="112" width="12" ry="4" height="84" fill="currentColor" stroke="var(--border)" stroke-width="1"/></a>
+      </svg>
+    </div>
+  </div>
+</div>

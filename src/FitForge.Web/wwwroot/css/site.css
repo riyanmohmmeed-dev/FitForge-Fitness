@@ -1,0 +1,832 @@
+/* FitForge — Stunning premium dark fitness UI */
+:root {
+  --bg-primary: #050507;
+  --bg-secondary: #0c0c0e;
+  --bg-card: rgba(18, 18, 21, 0.92);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.06);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #22c55e;
+  --accent-hover: #4ade80;
+  --accent-glow: rgba(34, 197, 94, 0.35);
+  --accent-soft: rgba(34, 197, 94, 0.12);
+  --gradient-accent: linear-gradient(135deg, #22c55e 0%, #4ade80 40%, #16a34a 100%);
+  --gradient-mesh: radial-gradient(ellipse 80% 50% at 70% -20%, rgba(34, 197, 94, 0.15), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 10% 90%, rgba(6, 182, 212, 0.08), transparent 45%);
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 60px var(--accent-glow);
+  --font-display: 'Syne', 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
+}
+
+@keyframes ff-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ff-glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes ff-shine {
+  0% { background-position: -200% center; }
+ 100% { background-position: 200% center; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Typography */
+.ff-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ff-hero {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.1;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.ff-card-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+.ff-muted { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Layout */
+.ff-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.ff-section { padding: 4rem 0; }
+.ff-flex { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+/* Glass card */
+.ff-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ff-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow), 0 0 0 1px var(--border), 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* Buttons */
+.ff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  font-family: inherit;
+}
+.ff-btn-primary {
+  background: var(--gradient-accent);
+  color: #fff;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+.ff-btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px var(--accent-glow);
+  transform: translateY(-1px);
+}
+.ff-btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+.ff-btn-outline:hover { background: rgba(34, 197, 94, 0.1); }
+.ff-btn-ghost { background: var(--bg-glass); color: var(--text-primary); border: 1px solid var(--border); }
+.ff-btn-ghost:hover { background: rgba(255,255,255,0.06); }
+
+/* Navbar */
+.ff-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 5, 7, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.ff-nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+.ff-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none; }
+.ff-logo span { color: var(--accent); }
+.ff-nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.ff-nav-links a {
+  padding: 0.6rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: var(--radius);
+  transition: color 0.2s, background 0.2s;
+}
+.ff-nav-links a:hover { color: var(--text-primary); background: var(--bg-glass); }
+
+/* Hero — stunning full-bleed with image + mesh */
+.ff-hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.ff-hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-mesh);
+  pointer-events: none;
+  z-index: 0;
+}
+.ff-hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, var(--bg-primary) 0%, transparent 45%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.ff-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.ff-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  animation: ff-fade-up 0.8s ease-out;
+}
+.ff-hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: var(--bg-glass);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  animation: ff-fade-up 0.8s ease-out 0.1s both;
+}
+.ff-hero-content h1.ff-hero { font-weight: 800; letter-spacing: -0.03em; }
+.ff-hero-desc {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 1.5rem 0 2.25rem;
+  max-width: 520px;
+  animation: ff-fade-up 0.8s ease-out 0.2s both;
+}
+.ff-hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: ff-fade-up 0.8s ease-out 0.3s both;
+}
+.ff-hero-ctas .ff-btn-primary {
+  padding: 1rem 1.75rem;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px var(--accent-glow);
+}
+.ff-hero-ctas .ff-btn-outline {
+  padding: 1rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* Pricing cards */
+.ff-pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.ff-pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.ff-pricing-card:hover {
+  border-color: rgba(34, 197, 94, 0.5);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow);
+  transform: translateY(-2px);
+}
+.ff-pricing-card.featured {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-card) 50%);
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.2), 0 8px 32px rgba(0,0,0,0.3);
+}
+.ff-pricing-card.featured:hover { box-shadow: 0 0 0 1px var(--accent), 0 16px 56px rgba(0,0,0,0.4), 0 0 48px var(--accent-glow); }
+.ff-pricing-card .name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+.ff-pricing-card .price { font-family: var(--font-display); font-size: 2.5rem; color: var(--accent); }
+.ff-pricing-card .price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+.ff-pricing-card ul { list-style: none; padding: 0; margin: 1.5rem 0; text-align: left; }
+.ff-pricing-card li { padding: 0.4rem 0; color: var(--text-secondary); font-size: 0.95rem; }
+.ff-pricing-card li::before { content: '✓'; color: var(--accent); font-weight: bold; margin-right: 0.5rem; }
+
+/* Why FitForge grid */
+.ff-why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.ff-why-card {
+  position: relative;
+  padding: 2rem 1.75rem;
+  transition: all 0.3s ease;
+}
+.ff-why-card:hover {
+  border-color: rgba(34, 197, 94, 0.25);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35), 0 0 0 1px var(--border);
+}
+.ff-why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+.ff-why-card .ff-card-title { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+/* Forms */
+.ff-input, .ff-select, .ff-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.ff-input:focus, .ff-select:focus, .ff-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.ff-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ff-form-group { margin-bottom: 1.25rem; }
+
+/* Body part selector (interactive) */
+.ff-body-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+.ff-body-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ff-body-card:hover { border-color: var(--accent); transform: scale(1.02); }
+.ff-body-card.active { border-color: var(--accent); background: rgba(34,197,94,0.1); box-shadow: 0 0 20px var(--accent-glow); }
+.ff-body-card .icon { margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.ff-body-card .icon .ff-body-icon { flex-shrink: 0; }
+.ff-body-card.active .icon { color: var(--text-primary); }
+.ff-body-card .label { font-weight: 600; font-size: 0.95rem; }
+
+/* Exercise list */
+.ff-exercise-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+  transition: all 0.2s;
+}
+.ff-exercise-item:hover { border-color: var(--accent); background: rgba(34,197,94,0.05); }
+.ff-exercise-item .num { width: 36px; height: 36px; background: var(--gradient-accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+.ff-exercise-item .name { font-weight: 600; flex: 1; }
+.ff-exercise-item .meta { color: var(--text-muted); font-size: 0.85rem; }
+
+/* Dashboard stats */
+.ff-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: all 0.25s ease;
+}
+.ff-stat-card:hover {
+  border-color: rgba(34, 197, 94, 0.2);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+.ff-stat-card .value { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); }
+.ff-stat-card .label { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.35rem; }
+
+/* AI block */
+.ff-ai-block {
+  background: linear-gradient(135deg, rgba(34,197,94,0.08) 0%, var(--bg-card) 100%);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+.ff-ai-block .badge { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; margin-bottom: 0.75rem; }
+
+/* Product card (shop) */
+.ff-product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.ff-product-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.ff-product-card .img-wrap { aspect-ratio: 1; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--text-muted); }
+.ff-product-card .body { padding: 1.25rem; }
+.ff-product-card .title { font-weight: 600; margin-bottom: 0.25rem; }
+.ff-product-card .price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+/* Footer */
+.ff-footer {
+  border-top: 1px solid var(--border);
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  background: var(--bg-secondary);
+}
+.ff-footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.ff-footer-logo span { color: var(--accent); }
+.ff-footer-tagline { color: var(--text-muted); font-size: 0.95rem; margin: 0; }
+
+/* Page hero (dashboard pages) */
+.ff-page-hero {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.ff-page-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.ff-page-hero-icon svg { width: 28px; height: 28px; }
+.ff-page-hero h1 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 0.25rem 0; }
+.ff-page-hero p { margin: 0; }
+
+/* Product grid */
+.ff-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.ff-product-card .img-wrap {
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, var(--bg-secondary) 0%, rgba(34, 197, 94, 0.06) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--accent);
+  opacity: 0.9;
+}
+.ff-product-card .body { padding: 1.5rem; }
+.ff-product-card .title { font-size: 1.1rem; margin-bottom: 0.35rem; }
+
+/* Auth pages (Login, Register) */
+.ff-auth-wrap {
+  max-width: 440px;
+  margin: 4rem auto;
+  padding: 2.5rem;
+}
+.ff-auth-hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.ff-auth-hero h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+.ff-auth-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+
+/* Admin tables */
+.ff-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ff-admin-table th {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.ff-admin-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.ff-admin-table tbody tr:hover { background: var(--bg-glass); }
+.ff-admin-table .ff-card { overflow-x: auto; }
+
+/* Quick actions */
+.ff-quick-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.ff-quick-actions .ff-btn { flex-shrink: 0; }
+
+/* Stat grid */
+.ff-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+/* Main content (dashboard) */
+.ff-main { padding: 2rem 1.5rem; min-height: calc(100vh - 60px); }
+
+/* Utilities */
+.ff-mt-1 { margin-top: 0.5rem; }
+.ff-mt-2 { margin-top: 1rem; }
+.ff-mt-3 { margin-top: 1.5rem; }
+.ff-mb-2 { margin-bottom: 1rem; }
+.text-danger { color: var(--danger); }
+.text-success { color: var(--accent); }
+
+/* Badges (e.g. subscription tier) */
+.ff-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.ff-badge-free { background: var(--bg-glass); color: var(--text-muted); border: 1px solid var(--border); }
+.ff-badge-pro { background: rgba(34, 197, 94, 0.2); color: var(--accent); }
+.ff-badge-elite { background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(21, 128, 61, 0.2)); color: #4ade80; }
+
+/* Interactive muscle map */
+.ff-muscle-map { margin-bottom: 1.5rem; }
+.ff-muscle-map-figures { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.ff-muscle-figure { text-align: center; }
+.ff-muscle-figure-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.ff-body-svg { width: 140px; height: auto; max-height: 260px; color: var(--text-muted); }
+.ff-muscle-region { cursor: pointer; display: block; transition: all 0.2s; color: rgba(255,255,255,0.12); }
+.ff-muscle-region:hover { color: rgba(34, 197, 94, 0.5); }
+.ff-muscle-region.active { color: var(--accent); }
+
+/* ========== MUSCLEWIKI-style Workouts page ========== */
+:root {
+  --mw-nav-bg: #1e3a5f;
+  --mw-nav-text: #fff;
+  --mw-nav-hover: rgba(255,255,255,0.1);
+  --mw-nav-active: #2d5a8a;
+  --mw-center-bg: #e8eaed;
+  --mw-right-bg: #fff;
+  --mw-right-border: #e5e7eb;
+  --mw-muscle-default: #9ca3af;
+  --mw-muscle-hover: #f472b6;
+  --mw-muscle-active: #ec4899;
+  --mw-toggle-on: #1e3a5f;
+  --mw-body-stroke: #4b5563;
+}
+
+.ff-workouts-page {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  min-height: 100vh;
+  margin: 0;
+}
+.ff-workouts-page .mw-left {
+  background: var(--mw-nav-bg);
+  color: var(--mw-nav-text);
+  padding: 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+}
+.ff-workouts-page .mw-left .mw-logo {
+  padding: 0 1.25rem 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+}
+.ff-workouts-page .mw-left .mw-logo span { color: #7dd3fc; }
+.ff-workouts-page .mw-left nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.ff-workouts-page .mw-left nav a:hover { background: var(--mw-nav-hover); color: #fff; }
+.ff-workouts-page .mw-left nav a.active { background: var(--mw-nav-active); color: #fff; }
+.ff-workouts-page .mw-left nav a svg { flex-shrink: 0; opacity: 0.9; }
+.ff-workouts-page .mw-left .mw-nav-bottom { margin-top: auto; padding: 1rem 1.25rem 0; border-top: 1px solid rgba(255,255,255,0.15); }
+.ff-workouts-page .mw-left .mw-nav-bottom a { padding: 0.5rem 0; }
+
+.ff-workouts-page .mw-center {
+  background: var(--mw-center-bg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+}
+.ff-workouts-page .mw-center h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.ff-workouts-page .mw-figures {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ff-workouts-page .mw-figure {
+  text-align: center;
+}
+.ff-workouts-page .mw-figure-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+.ff-workouts-page .mw-body-svg {
+  width: 160px;
+  height: auto;
+  max-height: 320px;
+  display: block;
+}
+.ff-workouts-page .mw-body-outline { fill: none; stroke: var(--mw-body-stroke); stroke-width: 1.2; }
+.ff-workouts-page .mw-muscle-region {
+  cursor: pointer;
+  fill: var(--mw-muscle-default);
+  stroke: var(--mw-body-stroke);
+  stroke-width: 0.8;
+  transition: fill 0.2s;
+}
+.ff-workouts-page .mw-muscle-region:hover { fill: var(--mw-muscle-hover); }
+.ff-workouts-page .mw-muscle-region.active { fill: var(--mw-muscle-active); }
+
+.ff-workouts-page .mw-right {
+  background: var(--mw-right-bg);
+  border-left: 1px solid var(--mw-right-border);
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+.ff-workouts-page .mw-toggles {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.ff-workouts-page .mw-toggle {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6b7280;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: default;
+}
+.ff-workouts-page .mw-toggle-on {
+  background: var(--mw-toggle-on);
+  color: #fff;
+  border-color: var(--mw-toggle-on);
+}
+.ff-workouts-page .mw-right h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ff-workouts-page .mw-right .mw-equipment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+}
+.ff-workouts-page .mw-right .mw-equipment-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #374151;
+  cursor: pointer;
+  padding: 0.35rem 0;
+}
+.ff-workouts-page .mw-right .mw-equipment-item input { accent-color: var(--mw-toggle-on); cursor: pointer; }
+.ff-workouts-page .mw-exercises {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mw-right-border);
+}
+.ff-workouts-page .mw-exercises h3 { margin-bottom: 0.75rem; }
+.ff-workouts-page .mw-exercise-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.9rem;
+  color: #374151;
+}
+.ff-workouts-page .mw-exercise-item:last-child { border-bottom: none; }
+.ff-workouts-page .mw-exercise-item .name { font-weight: 600; color: #111; }
+.ff-workouts-page .mw-exercise-item .meta { font-size: 0.8rem; color: #6b7280; margin-top: 0.2rem; }
+
+@media (max-width: 900px) {
+  .ff-workouts-page { grid-template-columns: 1fr; }
+  .ff-workouts-page .mw-left { order: 1; flex-direction: row; flex-wrap: wrap; padding: 0.75rem; gap: 0.5rem; }
+  .ff-workouts-page .mw-left .mw-logo { padding: 0; margin-right: auto; }
+  .ff-workouts-page .mw-center { order: 2; min-height: 400px; }
+  .ff-workouts-page .mw-right { order: 3; border-left: none; border-top: 1px solid var(--mw-right-border); }
+}
+
+/* ========== Workouts v2 — premium dark theme ========== */
+.ff-workouts-v2 { padding-bottom: 3rem; }
+.ff-workouts-hero { text-align: center; margin-bottom: 2.5rem; }
+.ff-workouts-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+.ff-workouts-body-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.ff-workouts-body-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 2rem 1.25rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 160px;
+}
+.ff-workouts-body-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(34, 197, 94, 0.15);
+}
+.ff-workouts-body-card.active {
+  border-color: var(--accent);
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.12) 0%, var(--bg-card) 100%);
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+.ff-workouts-body-card .ff-workouts-body-icon {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ff-workouts-body-card .ff-workouts-body-icon .ff-body-icon { width: 52px; height: 52px; flex-shrink: 0; }
+.ff-workouts-body-card.active .ff-workouts-body-icon { color: #4ade80; }
+.ff-workouts-body-card .ff-workouts-body-label {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.ff-workouts-filters { margin-bottom: 2rem; }
+.ff-workouts-equipment-form { display: block; }
+.ff-workouts-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ff-workouts-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.ff-workouts-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.ff-workouts-pill:hover { border-color: rgba(34, 197, 94, 0.4); color: var(--text-primary); }
+.ff-workouts-pill.active {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ff-workouts-exercises { margin-top: 2rem; }
+.ff-workouts-exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.ff-workouts-exercise-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s;
+}
+.ff-workouts-exercise-card:hover {
+  border-color: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.ff-workouts-exercise-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 10px;
+}
+.ff-workouts-exercise-body { flex: 1; min-width: 0; }
+.ff-workouts-exercise-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: var(--text-primary);
+}

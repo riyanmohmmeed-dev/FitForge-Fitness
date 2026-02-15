@@ -1,0 +1,57 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "My diet plan";
+    var profile = ViewBag.Profile as FitForge.Core.Entities.UserProfile;
+    var tier = ViewBag.Tier as FitForge.Core.Enums.SubscriptionTier? ?? FitForge.Core.Enums.SubscriptionTier.Free;
+    var aiDiet = ViewBag.AiDiet as FitForge.Core.Interfaces.AiDietRecommendation;
+    var templates = ViewBag.DietTemplates as IReadOnlyList<FitForge.Core.Entities.DietTemplate> ?? new List<FitForge.Core.Entities.DietTemplate>();
+    var dayNames = new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Diet plan</h1>
+      <p class="ff-muted">Meal suggestions for your calorie goal (@(profile?.DailyCalorieGoal ?? 2000) kcal/day). Diet plans respect your <a asp-controller="Account" asp-action="Index" style="color:var(--accent);">allergies & health preferences</a>.</p>
+    </div>
+  </header>
+
+  @if (tier >= FitForge.Core.Enums.SubscriptionTier.Pro && aiDiet != null)
+  {
+    <div class="ff-ai-block ff-mt-2">
+      <div class="badge">🤖 AI nutrition plan</div>
+      @if (!string.IsNullOrWhiteSpace(aiDiet.Summary)) { <p>@aiDiet.Summary</p> }
+      @if (!string.IsNullOrWhiteSpace(aiDiet.DailyPlan)) { <div style="white-space:pre-wrap;">@aiDiet.DailyPlan</div> }
+      @if (!string.IsNullOrWhiteSpace(aiDiet.Tips)) { <p class="ff-muted"><strong>Tips:</strong> @aiDiet.Tips</p> }
+    </div>
+  }
+
+  <h2 class="ff-card-title ff-mt-3">Weekly meal plan (by calorie range)</h2>
+  @if (templates.Count > 0)
+  {
+    var byDay = templates.GroupBy(t => t.DayOfWeek).OrderBy(g => g.Key).ToList();
+    @foreach (var dayGroup in byDay.Take(2))
+    {
+      <div class="ff-card ff-mt-2">
+        <div class="ff-card-title">@(dayGroup.Key >= 0 && dayGroup.Key < dayNames.Length ? dayNames[dayGroup.Key] : "Day " + dayGroup.Key)</div>
+        @foreach (var meal in dayGroup.OrderBy(m => m.MealType))
+        {
+          <div style="display:flex;justify-content:space-between;align-items:start;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+            <div>
+              <strong>@meal.MealType</strong> — @meal.Title
+              @if (!string.IsNullOrEmpty(meal.Description)) { <span class="ff-muted">(@meal.Description)</span> }
+            </div>
+            <div class="ff-muted">@meal.Calories kcal @(meal.ProteinG.HasValue ? " · " + meal.ProteinG + "g P" : "")</div>
+          </div>
+        }
+      </div>
+    }
+    <p class="ff-muted ff-mt-2">Showing sample days. Full week follows the same pattern for your calorie range.</p>
+  }
+  else
+  {
+    <p class="ff-muted">Set your calorie goal in <a asp-action="Bmi">BMI & profile</a> to see meal suggestions.</p>
+  }
+</div>

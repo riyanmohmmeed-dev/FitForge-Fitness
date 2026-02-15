@@ -1,0 +1,53 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Admin";
+    var totalUsers = (int)(ViewBag.TotalUsers ?? 0);
+    var proSubscribers = (int)(ViewBag.ProSubscribers ?? 0);
+    var eliteSubscribers = (int)(ViewBag.EliteSubscribers ?? 0);
+    var totalOrders = (int)(ViewBag.TotalOrders ?? 0);
+    var revenue = (decimal)(ViewBag.Revenue ?? 0m);
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Admin</h1>
+      <p class="ff-muted">Overview of users, subscriptions, and purchases.</p>
+    </div>
+  </header>
+
+  <div class="ff-stat-grid">
+    <div class="ff-stat-card">
+      <div class="value">@totalUsers</div>
+      <div class="label">Total users</div>
+    </div>
+    <div class="ff-stat-card">
+      <div class="value">@proSubscribers</div>
+      <div class="label">Pro subscribers</div>
+    </div>
+    <div class="ff-stat-card">
+      <div class="value">@eliteSubscribers</div>
+      <div class="label">Elite subscribers</div>
+    </div>
+    <div class="ff-stat-card">
+      <div class="value">@totalOrders</div>
+      <div class="label">Orders</div>
+    </div>
+    <div class="ff-stat-card">
+      <div class="value">₹@revenue.ToString("N0")</div>
+      <div class="label">Revenue</div>
+    </div>
+  </div>
+
+  <div class="ff-card ff-mt-3">
+    <div class="ff-card-title" style="font-size:1.15rem;">Quick links</div>
+    <div class="ff-quick-actions">
+      <a asp-action="Users" class="ff-btn ff-btn-primary">Users &amp; subscriptions</a>
+      <a asp-action="Orders" class="ff-btn ff-btn-outline">Orders &amp; purchases</a>
+      <a asp-action="Inventory" class="ff-btn ff-btn-outline">Refill stock (merchandise)</a>
+      <a asp-action="LoginIssues" class="ff-btn ff-btn-ghost">Login issues</a>
+    </div>
+  </div>
+</div>

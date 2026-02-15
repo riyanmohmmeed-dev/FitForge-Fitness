@@ -1,0 +1,70 @@
+@using FitForge.Core.Enums
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Set up your profile";
+    var profile = ViewBag.Profile as FitForge.Core.Entities.UserProfile;
+}
+<div class="ff-container" style="max-width:560px;margin:2rem auto;">
+  <header class="ff-page-hero" style="margin-bottom:2rem;">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Welcome to FitForge</h1>
+      <p class="ff-muted">Tell us a bit about yourself so we can recommend the right workouts and diet.</p>
+    </div>
+  </header>
+
+  <form method="post" asp-action="Index" class="ff-card" style="padding:2rem;">
+    <div class="ff-form-group">
+      <label class="ff-label">Age</label>
+      <input type="number" name="age" class="ff-input" placeholder="25" min="13" max="120" value="@profile?.Age" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Height (cm)</label>
+      <input type="number" name="heightCm" class="ff-input" placeholder="170" min="100" max="250" step="0.1" value="@profile?.HeightCm" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Current weight (kg)</label>
+      <input type="number" name="weightKg" class="ff-input" placeholder="70" min="30" max="300" step="0.1" value="@profile?.WeightKg" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Goal weight (kg, optional)</label>
+      <input type="number" name="goalWeightKg" class="ff-input" placeholder="72" min="30" max="300" step="0.1" value="@profile?.GoalWeightKg" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Fitness goal</label>
+      <select name="fitnessGoal" class="ff-select">
+        <option value="0" selected="@(profile?.FitnessGoal == FitnessGoal.WeightLoss)">Weight loss</option>
+        <option value="1" selected="@(profile?.FitnessGoal == FitnessGoal.Maintain)">Maintain</option>
+        <option value="2" selected="@(profile?.FitnessGoal == FitnessGoal.MuscleGain)">Muscle gain</option>
+      </select>
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Experience level</label>
+      <select name="experienceLevel" class="ff-select">
+        <option value="0" selected="@(profile?.ExperienceLevel == ExperienceLevel.Beginner)">Beginner</option>
+        <option value="1" selected="@(profile?.ExperienceLevel == ExperienceLevel.Intermediate)">Intermediate</option>
+        <option value="2" selected="@(profile?.ExperienceLevel == ExperienceLevel.Advanced)">Advanced</option>
+        <option value="3" selected="@(profile?.ExperienceLevel == ExperienceLevel.Master)">Master</option>
+      </select>
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Daily calorie goal (optional)</label>
+      <input type="number" name="dailyCalorieGoal" class="ff-input" placeholder="2000" min="1000" max="5000" value="@profile?.DailyCalorieGoal" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Allergies (e.g. Nuts, Shellfish)</label>
+      <input type="text" name="allergies" class="ff-input" placeholder="None or list allergens" value="@profile?.Allergies" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Health conditions (e.g. Diabetes, Hypertension)</label>
+      <input type="text" name="healthConditions" class="ff-input" placeholder="None or list conditions" value="@profile?.HealthConditions" />
+    </div>
+    <div class="ff-form-group">
+      <label class="ff-label">Dietary restrictions (e.g. Vegetarian, Low sodium)</label>
+      <input type="text" name="dietaryRestrictions" class="ff-input" placeholder="None or list" value="@profile?.DietaryRestrictions" />
+    </div>
+    <button type="submit" class="ff-btn ff-btn-primary" style="width:100%;">Continue to dashboard</button>
+  </form>
+</div>

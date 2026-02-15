@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Home";
+}
+<section class="ff-hero-section">
+  <div class="ff-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1920&q=90');"></div>
+  <div class="ff-container">
+    <div class="ff-hero-content">
+      <div class="ff-hero-badge">AI-Powered Fitness</div>
+      <h1 class="ff-display ff-hero" style="font-size: clamp(2.75rem, 7vw, 4.5rem);">Forge your best body.</h1>
+      <p class="ff-hero-desc">Personalized workouts, nutrition tracking, BMI & diet plans—all in one place. Join Free, Pro, or Elite and train smarter.</p>
+      <div class="ff-hero-ctas">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          <a asp-controller="Dashboard" asp-action="Index" class="ff-btn ff-btn-primary">Go to Dashboard</a>
+          <a asp-controller="Workouts" asp-action="Index" class="ff-btn ff-btn-outline">Browse Workouts</a>
+        }
+        else
+        {
+          <a asp-controller="Account" asp-action="Register" class="ff-btn ff-btn-primary">Start free</a>
+          <a asp-controller="Account" asp-action="Login" class="ff-btn ff-btn-outline">Sign in</a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ff-section" style="background:var(--bg-secondary);">
+  <div class="ff-container">
+    <h2 class="ff-display" style="font-size:2rem;margin-bottom:0.5rem;text-align:center;">Choose your plan</h2>
+    <p class="ff-muted" style="text-align:center;margin-bottom:2rem;">Free forever. Upgrade when you're ready.</p>
+    <div class="ff-pricing-grid">
+      @foreach (var plan in (ViewBag.Plans as IReadOnlyList<FitForge.Core.Entities.SubscriptionPlan>) ?? new List<FitForge.Core.Entities.SubscriptionPlan>())
+      {
+        var featured = plan.Tier == FitForge.Core.Enums.SubscriptionTier.Pro;
+        var features = System.Text.Json.JsonSerializer.Deserialize<string[]>(plan.FeaturesJson ?? "[]") ?? Array.Empty<string>();
+        <div class="ff-pricing-card @(featured ? "featured" : "")">
+          <div class="name">@plan.Name</div>
+          <div class="ff-muted" style="font-size:0.9rem;">@plan.Description</div>
+          <div class="price">₹@(plan.MonthlyPrice == 0 ? "0" : plan.MonthlyPrice.ToString("N0")) <span>/mo</span></div>
+          <ul>
+            @foreach (var f in features) { <li>@f</li> }
+          </ul>
+          @if (User.Identity?.IsAuthenticated == true)
+          {
+            <a asp-controller="Dashboard" asp-action="Index" class="ff-btn @(featured ? "ff-btn-primary" : "ff-btn-ghost")" style="width:100%;">View plan</a>
+          }
+          else
+          {
+            <a asp-controller="Account" asp-action="Register" class="ff-btn @(featured ? "ff-btn-primary" : "ff-btn-ghost")" style="width:100%;">Get started</a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="ff-section">
+  <div class="ff-container">
+    <h2 class="ff-display" style="font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 0.5rem; text-align: center;">Why FitForge</h2>
+    <p class="ff-muted" style="text-align: center; margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto;">Everything you need to train smarter, eat better, and hit your goals.</p>
+    <div class="ff-why-grid">
+      <div class="ff-card ff-why-card">
+        <span class="ff-why-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 12h11M6.5 17.5h7"/><circle cx="16" cy="17.5" r="1.5"/></svg>
+        </span>
+        <div class="ff-card-title">Workouts by body part</div>
+        <p class="ff-muted">Select chest, back, legs, shoulders, arms, or core and get a full list of exercises—personalized for your level.</p>
+      </div>
+      <div class="ff-card ff-why-card">
+        <span class="ff-why-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+        </span>
+        <div class="ff-card-title">BMI & nutrition</div>
+        <p class="ff-muted">Track calories, check your BMI, and get a diet plan tailored to your goals. Pro & Elite get full meal plans.</p>
+      </div>
+      <div class="ff-card ff-why-card">
+        <span class="ff-why-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <div class="ff-card-title">AI coach</div>
+        <p class="ff-muted">Elite members get AI-generated workout and diet recommendations so you always know what to do next.</p>
+      </div>
+    </div>
+  </div>
+</section>

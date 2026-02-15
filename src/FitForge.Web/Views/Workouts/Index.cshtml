@@ -1,0 +1,95 @@
+@using FitForge.Core.Enums
+@{
+    ViewData["Title"] = "Workouts";
+    var bodyPart = ViewBag.BodyPart as BodyPart?;
+    var exercises = ViewBag.Exercises as IReadOnlyList<FitForge.Core.Entities.Exercise> ?? new List<FitForge.Core.Entities.Exercise>();
+    var bodyParts = ViewBag.BodyParts as BodyPart[] ?? Array.Empty<BodyPart>();
+    var aiRec = ViewBag.AiRecommendation as FitForge.Core.Interfaces.AiWorkoutRecommendation;
+    var equipmentList = ViewBag.EquipmentList as IReadOnlyList<string> ?? new List<string>();
+    var selectedEquipment = ViewBag.SelectedEquipment as IReadOnlyList<string> ?? new List<string>();
+    var labels = new Dictionary<BodyPart, string> { [BodyPart.Chest] = "Chest", [BodyPart.Back] = "Back", [BodyPart.Legs] = "Legs", [BodyPart.Shoulders] = "Shoulders", [BodyPart.Arms] = "Arms", [BodyPart.Core] = "Core" };
+}
+<div class="ff-container ff-workouts-v2">
+  <header class="ff-workouts-hero" style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 12h11M6.5 17.5h7"/><circle cx="16" cy="17.5" r="1.5"/></svg>
+    </span>
+    <div style="text-align:center;">
+      <h1 class="ff-display ff-hero" style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.5rem;">Workouts</h1>
+      <p class="ff-muted" style="font-size: 1.05rem;">Pick a muscle group, filter by equipment, and get your plan.</p>
+    </div>
+  </header>
+
+  <section class="ff-workouts-focus">
+    <h2 class="ff-workouts-section-title">Choose your focus</h2>
+    <div class="ff-workouts-body-grid">
+      @foreach (var bp in bodyParts)
+      {
+        var active = bodyPart == bp;
+        var qs = selectedEquipment.Count > 0 ? "&" + string.Join("&", selectedEquipment.Select(e => "equipment=" + Uri.EscapeDataString(e))) : "";
+        <a href="@(Url.Action("Index", "Workouts", new { bodyPart = (int)bp }) + qs)" class="ff-workouts-body-card @(active ? "active" : "")">
+          <span class="ff-workouts-body-label">@(labels.GetValueOrDefault(bp, bp.ToString()))</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  @if (bodyPart.HasValue)
+  {
+    <section class="ff-workouts-filters">
+      <h2 class="ff-workouts-section-title">Equipment</h2>
+      <form method="get" asp-action="Index" asp-controller="Workouts" class="ff-workouts-equipment-form">
+        <input type="hidden" name="bodyPart" value="@((int)bodyPart.Value)" />
+        <div class="ff-workouts-pills">
+          @foreach (var eq in equipmentList)
+          {
+            var isChecked = selectedEquipment.Contains(eq);
+            <label class="ff-workouts-pill @(isChecked ? "active" : "")">
+              <input type="checkbox" name="equipment" value="@eq" checked="@isChecked" onchange="this.form.submit()" />
+              <span>@eq</span>
+            </label>
+          }
+        </div>
+      </form>
+    </section>
+
+    @if (aiRec != null && (!string.IsNullOrWhiteSpace(aiRec.Summary) || !string.IsNullOrWhiteSpace(aiRec.Plan)))
+    {
+      <div class="ff-ai-block ff-mt-3">
+        <div class="badge">AI Coach</div>
+        @if (!string.IsNullOrWhiteSpace(aiRec.Summary)) { <p class="ff-muted" style="margin-bottom:0.5rem;">@aiRec.Summary</p> }
+        @if (!string.IsNullOrWhiteSpace(aiRec.Plan)) { <p style="white-space:pre-wrap; margin:0;">@aiRec.Plan</p> }
+        @if (!string.IsNullOrWhiteSpace(aiRec.Tips)) { <p class="ff-muted" style="margin-top:0.75rem; margin-bottom:0;"><strong>Tips:</strong> @aiRec.Tips</p> }
+      </div>
+    }
+
+    <section class="ff-workouts-exercises">
+      <h2 class="ff-workouts-section-title">Exercises for @(labels.GetValueOrDefault(bodyPart.Value, bodyPart.Value.ToString()))</h2>
+      @if (exercises.Count == 0)
+      {
+        <p class="ff-muted">No exercises match. Clear equipment filters or try another muscle group.</p>
+      }
+      else
+      {
+        <div class="ff-workouts-exercise-grid">
+          @{ int i = 1; }
+          @foreach (var ex in exercises)
+          {
+            <article class="ff-workouts-exercise-card">
+              <span class="ff-workouts-exercise-num">@i</span>
+              <div class="ff-workouts-exercise-body">
+                <h3 class="ff-workouts-exercise-name">@ex.Name</h3>
+                <p class="ff-muted" style="font-size:0.9rem; margin:0;">@ex.Equipment · @ex.Difficulty · @ex.SetsRepsTemplate</p>
+              </div>
+            </article>
+            i++;
+          }
+        </div>
+      }
+    </section>
+  }
+  else
+  {
+    <p class="ff-muted ff-mt-3" style="text-align:center;">Select a muscle group above to see exercises.</p>
+  }
+</div>

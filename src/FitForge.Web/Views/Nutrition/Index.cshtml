@@ -1,0 +1,74 @@
+@{
+    Layout = "_LayoutDashboard";
+    ViewData["Title"] = "Nutrition";
+    var date = (DateTime)ViewBag.Date;
+    var logs = ViewBag.Logs as IReadOnlyList<FitForge.Core.Entities.NutritionLog> ?? new List<FitForge.Core.Entities.NutritionLog>();
+    var total = (int)ViewBag.CalorieTotal;
+    var goal = (int)ViewBag.CalorieGoal;
+}
+<div class="ff-container">
+  <header class="ff-page-hero">
+    <span class="ff-page-hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+    </span>
+    <div>
+      <h1 class="ff-display">Nutrition</h1>
+      <p class="ff-muted">Log meals and track calories. Goal: @goal kcal/day.</p>
+    </div>
+  </header>
+
+  <div class="ff-stat-card ff-mt-2" style="max-width:340px;">
+    <div class="value">@total / @goal kcal</div>
+    <div class="label">@date.ToString("MMMM d, yyyy")</div>
+  </div>
+
+  <div class="ff-card ff-mt-3">
+    <div class="ff-card-title" style="font-size:1.15rem;">Log food</div>
+    <form method="post" asp-action="LogFood">
+      <input type="hidden" name="date" value="@date.ToString("yyyy-MM-dd")" />
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:1rem;">
+        <div class="ff-form-group">
+          <label class="ff-label">Meal</label>
+          <select name="mealType" class="ff-select">
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Snack">Snack</option>
+          </select>
+        </div>
+        <div class="ff-form-group">
+          <label class="ff-label">Food</label>
+          <input type="text" name="foodName" class="ff-input" placeholder="e.g. Oatmeal" />
+        </div>
+        <div class="ff-form-group">
+          <label class="ff-label">Calories</label>
+          <input type="number" name="calories" class="ff-input" required min="0" />
+        </div>
+      </div>
+      <button type="submit" class="ff-btn ff-btn-primary ff-mt-2">Add</button>
+    </form>
+  </div>
+
+  <div class="ff-card ff-mt-3">
+    <div class="ff-card-title" style="font-size:1.15rem;">Today's log</div>
+    @if (logs.Count == 0) { <p class="ff-muted">No entries yet.</p> }
+    else
+    {
+      foreach (var log in logs)
+      {
+        <div class="ff-exercise-item">
+          <span class="num" style="background:var(--bg-secondary);color:var(--text-primary);">@log.MealType.Substring(0,1)</span>
+          <div>
+            <div class="name">@(log.FoodName ?? "Food")</div>
+            <div class="meta">@log.Calories kcal @(log.ProteinG.HasValue ? $"· P @(log.ProteinG)g" : "")</div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="ff-quick-actions ff-mt-3">
+    <a asp-action="Bmi" class="ff-btn ff-btn-ghost">BMI calculator</a>
+    <a asp-action="Diet" class="ff-btn ff-btn-outline">My diet plan (Pro/Elite)</a>
+  </div>
+</div>
