@@ -1,60 +1,63 @@
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/FitForge-Fitness-22c55e?style=for-the-badge" alt="FitForge" />
+</p>
 
-# FitForge
+<h1 align="center">FitForge</h1>
+<h3 align="center">Forge your best body.</h3>
 
-### Forge your best body.
+<p align="center">
+  <strong>AI-powered fitness platform</strong> — personalized workouts, nutrition tracking, BMI & diet plans, health-aware meal planning, and a full e-commerce shop.
+</p>
 
-![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-Powered-412991?style=for-the-badge&logo=openai&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)
+<p align="center">
+  <a href="#-getting-started">Getting Started</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-tech-stack">Tech Stack</a> •
+  <a href="#-screenshots">Screenshots</a>
+</p>
 
-**AI-powered fitness platform** — personalized workouts, nutrition tracking, BMI & diet plans, health-aware meal planning, and a full e-commerce shop. Built with clean architecture on .NET 9.
-
-[Getting Started](#-getting-started) · [Features](#-features) · [Tech Stack](#-tech-stack) · [Screenshots](#-screenshots) · [Contributing](#-contributing)
-
-</div>
-
----
-
-## Highlights
-
-| | Feature | Description |
-|---|---|---|
-| **1** | Interactive Workouts | Pick a muscle group, filter by equipment, get exercises with sets/reps |
-| **2** | AI Coach | GPT-powered personalized workout plans and diet recommendations |
-| **3** | Health-Aware Diet | Respects allergies, diabetes, hypertension, dietary restrictions |
-| **4** | BMI Calculator | Instant BMI with AI-driven health advice |
-| **5** | Subscription Tiers | Free, Pro, Elite — feature-gated content and AI access |
-| **6** | Merch Shop | Products, cart, checkout (Stripe-ready) |
-| **7** | Admin Panel | Manage users, orders, inventory, login issues |
-| **8** | Stunning Dark UI | Full-bleed hero imagery, mesh gradients, premium body-part icons, glass cards, green accent |
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-9.0-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 9" />
+  <img src="https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="ASP.NET Core" />
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/OpenAI-Powered-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI" />
+  <img src="https://img.shields.io/badge/UI-Dark%20Premium-22c55e?style=flat-square" alt="Dark UI" />
+  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="License" />
+</p>
 
 ---
 
-## Features
+## ✨ Why FitForge?
+
+| | |
+|---|---|
+| 🏋️ | **Workouts by muscle group** — Chest, Back, Legs, Shoulders, Arms, Core. Filter by equipment, get exercises with sets & reps. |
+| 🤖 | **AI Coach** — GPT-powered personalized workout plans and diet recommendations tailored to your level and goals. |
+| 🥗 | **Health-aware diet** — Respects allergies, diabetes, hypertension, and dietary restrictions (vegetarian, vegan, keto, halal). |
+| 📊 | **BMI & nutrition** — Instant BMI with AI advice. Log meals, track calories, get diet templates. |
+| 🛒 | **Merch shop** — Products, cart, checkout. Stripe-ready. |
+| 👑 | **Subscription tiers** — Free, Pro, Elite. Feature-gated AI and premium content. |
+| 🎨 | **Stunning dark UI** — Full-bleed hero imagery, mesh gradients, glass cards, green accent. |
+
+---
+
+## 🚀 Features
 
 ### Workouts
 - **6 muscle groups** — Chest, Back, Legs, Shoulders, Arms, Core
-- **Equipment filter** — Barbell, Dumbbells, Bodyweight, Machine, Cable, and more
-- **Difficulty levels** — Beginner through Master, gated by subscription tier
+- **Equipment filter** — Barbell, Dumbbells, Bodyweight, Machine, Cable, Kettlebell, Bands
+- **Difficulty levels** — Beginner → Master, gated by subscription
 - **AI Coach** — Generates personalized workout plan for your level and goals
 
 ### Nutrition & Diet
 - **Food logging** with daily calorie tracking
 - **BMI Calculator** with AI-powered health advice
-- **AI Diet Plans** that account for:
-  - Allergies (nuts, dairy, gluten, etc.)
-  - Health conditions (diabetes, hypertension, heart disease)
-  - Dietary restrictions (vegetarian, vegan, keto, halal)
-- **Diet templates** for quick meal planning
+- **AI Diet Plans** that account for allergies, health conditions, and dietary restrictions
+- **Diet templates** for quick meal planning by calorie range
 
-### Shop
-- Product catalog with categories
-- Shopping cart with quantity management
-- Order tracking and history
-- Admin inventory management
+### Shop & Admin
+- Product catalog, cart, order tracking
+- Admin panel: users, orders, inventory, login issues
 
 ### User System
 - Secure registration & login (ASP.NET Identity)
@@ -64,27 +67,27 @@
 
 ---
 
-## Tech Stack
-
-```
-FitForge/
-├── FitForge.Core/           # Entities, Enums, Interfaces
-├── FitForge.Infrastructure/  # EF Core, Repositories, AI Service
-└── FitForge.Web/            # ASP.NET Core MVC, Views, Controllers
-```
+## 🛠 Tech Stack
 
 | Layer | Technology |
-|---|---|
+|-------|------------|
 | **Framework** | .NET 9, ASP.NET Core MVC |
 | **Auth** | ASP.NET Core Identity |
 | **Database** | SQLite + Entity Framework Core |
-| **AI** | OpenAI GPT (workout plans, diet, BMI advice) |
+| **AI** | OpenAI GPT (workouts, diet, BMI advice) |
 | **Frontend** | Razor Views, custom CSS (dark theme), vanilla JS |
 | **Architecture** | Clean Architecture (Core → Infrastructure → Web) |
 
+```
+src/
+├── FitForge.Core/           # Entities, Enums, Interfaces
+├── FitForge.Infrastructure/ # EF Core, Repositories, AI Service
+└── FitForge.Web/            # ASP.NET Core MVC, Views, Controllers
+```
+
 ---
 
-## Getting Started
+## 📦 Getting Started
 
 ### Prerequisites
 
@@ -94,12 +97,12 @@ FitForge/
 ### Run locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/FitForge.git
-cd FitForge
+git clone https://github.com/riyanmohmmeed-dev/FitForge-Fitness.git
+cd FitForge-Fitness
 dotnet run --project src/FitForge.Web
 ```
 
-Open **http://127.0.0.1:5080** in your browser.
+Open **http://127.0.0.1:5080** (or the port shown in the terminal).
 
 ### Enable AI features
 
@@ -130,57 +133,25 @@ The admin account is auto-created on first run.
 
 ---
 
-## Screenshots
+## 📸 Screenshots
 
-> Add screenshots here after running the app:
-> - Home page (signed out vs signed in)
-> - Workouts page with muscle group selection
-> - Nutrition / Diet page
-> - Shop page
-> - Admin panel
+| Home | Workouts | Nutrition |
+|------|----------|-----------|
+| Full-bleed hero, pricing, Why FitForge | Muscle group selection, equipment filter, AI Coach | Food log, BMI, diet plan |
 
----
-
-## Project Structure
-
-```
-src/
-├── FitForge.Core/
-│   ├── Entities/        # Exercise, UserProfile, Product, Order, etc.
-│   ├── Enums/           # BodyPart, SubscriptionTier, DifficultyLevel
-│   └── Interfaces/      # Repository & service contracts
-├── FitForge.Infrastructure/
-│   ├── Data/            # AppDbContext, Seeders, Identity
-│   ├── Repositories/    # EF Core implementations
-│   └── Services/        # OpenAI integration
-└── FitForge.Web/
-    ├── Controllers/     # Home, Workouts, Nutrition, Shop, Admin, Account
-    ├── Views/           # Razor views with dark premium UI
-    └── wwwroot/         # CSS, JS, static assets
-```
+*Add your own screenshots after running the app.*
 
 ---
 
-## Contributing
+## 📄 License
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+MIT License — use it, modify it, ship it.
 
 ---
 
-## License
-
-This project is licensed under the MIT License.
-
----
-
-<div align="center">
-
-**Built with** `.NET 9` **·** `ASP.NET Core` **·** `OpenAI` **·** `SQLite`
-
-Made by [Mohammed Riyan](https://github.com/YOUR_USERNAME)
-
-</div>
+<p align="center">
+  <strong>Built with</strong> .NET 9 · ASP.NET Core · OpenAI · SQLite
+</p>
+<p align="center">
+  Made by <a href="https://github.com/riyanmohmmeed-dev">Mohammed Riyan</a>
+</p>
