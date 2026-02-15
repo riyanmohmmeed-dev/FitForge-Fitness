@@ -135,11 +135,21 @@ The admin account is auto-created on first run.
 
 ## 📸 Screenshots
 
-| Home | Workouts | Nutrition |
-|------|----------|-----------|
-| Full-bleed hero, pricing, Why FitForge | Muscle group selection, equipment filter, AI Coach | Food log, BMI, diet plan |
+### Home — Landing page
 
-*Add your own screenshots after running the app.*
+<p align="center">
+  <img src="assets/hero.png" alt="FitForge Home" width="800" />
+</p>
+
+*Full-bleed hero with fitness imagery, AI-powered badge, pricing, and Why FitForge.*
+
+### Workouts — Chest exercises & AI Coach
+
+<p align="center">
+  <img src="assets/workouts.png" alt="FitForge Workouts" width="800" />
+</p>
+
+*Muscle group selection, equipment filter, AI Coach recommendations, and exercise cards with sets & reps.*
 
 ---
 
